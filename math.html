@@ -25,29 +25,19 @@ async function solvePollinations() {
     const task = document.getElementById("taskInput").value.trim();
     const output = document.getElementById("output");
     if (!task) {
-      output.textContent = "Zadaj text.";
-      return;
+        output.textContent = "Zadaj text.";
+        return;
     }
 
     output.textContent = "Počítam...";
 
     try {
-      // Pollinations text API endpoint
-      // Podľa dokumentácie pollinations-free-API nie je potrebný API kľúč. :contentReference[oaicite:1]{index=1}
-      const url = "https://text.pollinations.ai/" + encodeURIComponent(task);
+        // Pollinations text API endpoint (bez API kľúča)
+        const url = "https://text.pollinations.ai/" + encodeURIComponent(task);
 
-      const response = await fetch(url);
-      if (!response.ok) {
-        throw new Error("HTTP error " + response.status);
-      }
+        const response = await fetch(url);
+        if (!response.ok) throw new Error("HTTP error " + response.status);
 
-      const text = await response.text();
-      output.textContent = text;
-    } catch (err) {
-      output.textContent = "Chyba pri volaní Pollinations API: " + err;
-    }
-}
-</script>
+        const text = await response.text();
+        output.textContent = text;
 
-</body>
-</html>
