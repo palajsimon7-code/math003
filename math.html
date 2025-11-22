@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <title>AI solver cez Pollinations</title>
+  <style>
+    body { font-family: Arial; margin: 30px; }
+    textarea { width: 100%; height: 120px; font-size: 16px; padding: 10px; }
+    button { padding: 10px 20px; font-size: 16px; margin-top: 10px; cursor: pointer; }
+    pre { background: #f0f0f0; padding: 15px; margin-top: 20px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+
+<h2>Zadaj úlohu alebo matematický príklad:</h2>
+<textarea id="taskInput" placeholder="Napíš úlohu alebo príklad sem..."></textarea>
+<br>
+<button onclick="solvePollinations()">Vypočítať</button>
+
+<h2>Výsledok:</h2>
+<pre id="output">Tu sa zobrazí odpoveď...</pre>
+
+<script>
+async function solvePollinations() {
+    const task = document.getElementById("taskInput").value.trim();
+    const output = document.getElementById("output");
+    if (!task) {
+      output.textContent = "Zadaj text.";
+      return;
+    }
+
+    output.textContent = "Počítam...";
+
+    try {
+      // Pollinations text API endpoint
+      // Podľa dokumentácie pollinations-free-API nie je potrebný API kľúč. :contentReference[oaicite:1]{index=1}
+      const url = "https://text.pollinations.ai/" + encodeURIComponent(task);
+
+      const response = await fetch(url);
+      if (!response.ok) {
+        throw new Error("HTTP error " + response.status);
+      }
+
+      const text = await response.text();
+      output.textContent = text;
+    } catch (err) {
+      output.textContent = "Chyba pri volaní Pollinations API: " + err;
+    }
+}
+</script>
+
+</body>
+</html>
